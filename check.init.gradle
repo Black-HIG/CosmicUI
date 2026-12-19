@@ -1,0 +1,16 @@
+gradle.projectsEvaluated {
+    def host = gradle.rootProject
+    if (host.file("src/main/kotlin/org/zhebushigudu/lover/loverreset/mod/gui/cosmic").isDirectory()) {
+        ['main', 'uiTest'].each { setName ->
+            def src = host.kotlin.sourceSets.getByName(setName).kotlin
+            def existing = host.file("src/$setName/kotlin").toPath()
+            def copyDir = host.file("../CosmicUI/src/$setName/kotlin")
+            src.exclude { f -> f.file.toPath().startsWith(existing) && (f.path.contains('/mod/gui/cosmic/') || f.name == 'CosmicBenchmark.kt') }
+            src.srcDir(copyDir)
+            def extracted = src.files.findAll { it.toPath().startsWith(copyDir.toPath()) }
+            assert extracted.size() == (setName == 'main' ? 14 : 1)
+            assert !src.files.any { it.toPath().startsWith(existing) && (it.parentFile.name == 'cosmic' || it.name == 'CosmicBenchmark.kt') }
+            println "Checking $setName with ${extracted.size()} sources from CosmicUI"
+        }
+    }
+}

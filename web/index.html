@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cosmic ClickGUI — 概念原型</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="real">
+  <!-- fake in-game backdrop, visible when the GUI is closed -->
+  <div id="world-backdrop"></div>
+
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+
+  <nav id="crumbs"></nav>
+
+  <button id="menu-btn" title="设置">⚙</button>
+  <div id="menu">
+    <div class="m-title">COSMIC CLICKGUI · 设置</div>
+    <div id="menu-body"></div>
+  </div>
+
+  <aside id="panel"></aside>
+
+  <div id="toast"></div>
+  <div id="fps"></div>
+
+  <div id="closed-hint">
+    <div class="ch-key">Right Shift</div>
+    <div class="ch-text">打开 ClickGUI</div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/post.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>CG.App.start();</script>
+</body>
+</html>
